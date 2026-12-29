@@ -29,7 +29,7 @@ description: What this skill does and when to use it.
 
 | Skill | Job |
 | --- | --- |
-| [collect-house](skills/collect-house/) | Collect house facts from a location website. |
+| [collect-house](skills/collect-house/) | Collect foundational restaurant facts into `House/House.md`. |
 
 ## Install into a working folder
 
