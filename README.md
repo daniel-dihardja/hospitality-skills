@@ -1,22 +1,15 @@
 # hospitality-skills
 
-Reusable AI agent skills for everyday hospitality operations. They help you keep a restaurant house profile current and turn product packaging photos into structured product records.
+Reusable AI agent skills for everyday hospitality operations.
 
 Each skill works independently, follows the open [Agent Skills](https://agentskills.io) standard, and writes human-readable files you can review, edit, and reuse.
 
 ## Hospitality skills
 
-| Skill | Description | Output |
-| --- | --- | --- |
-| [collect-house](skills/collect-house/) | Collect or update a restaurant house profile, including identity, contact details, and opening hours. | `House/House.md` |
-| [extract-product-information](skills/extract-product-information/) | Extract ingredients, allergens, nutrition, and other product facts from packaging photos. | One Markdown file per product or packaging variant |
-
-## Skill development
-
 | Skill | Description |
 | --- | --- |
-| [document-skill](skills/document-skill/) | Create, update, or review a human-readable README for an existing skill. |
-| [skill-design-guide](skills/skill-design-guide/) | Guide the design, review, and improvement of reusable agent skills. |
+| [collect-house](skills/collect-house/) | Collect or update a restaurant house profile, including identity, contact details, and opening hours. |
+| [extract-product-information](skills/extract-product-information/) | Extract ingredients, allergens, nutrition, and other product facts from packaging photos. |
 
 ## Quick start
 
@@ -35,10 +28,10 @@ git clone https://github.com/daniel-dihardja/hospitality-skills.git
 
 | Agent | Project skill directory | Invocation |
 | --- | --- | --- |
-| Codex | `.agents/skills/` | `$collect-house`, or `/skills` |
-| Claude Code | `.claude/skills/` | `/collect-house` |
-| Grok Build Agents Window | `.agents/skills/` | `/collect-house` |
-| Grok Build Terminal UI | `.grok/skills/` | `/collect-house` |
+| Codex | `.agents/skills/` | `$<skill-name>`, or `/skills` |
+| Claude Code | `.claude/skills/` | `/<skill-name>` |
+| Grok Build Agents Window | `.agents/skills/` | `/<skill-name>` |
+| Grok Build Terminal UI | `.grok/skills/` | `/<skill-name>` |
 
 You can also describe the task in natural language.
 
@@ -55,6 +48,13 @@ You can also describe the task in natural language.
 - Review skill instructions before installation and grant only the permissions needed for the task.
 - Data processing depends on the selected AI provider and configuration.
 - Verify generated information before operational use, particularly allergens and food-safety details.
+
+## Skill development
+
+| Skill | Description |
+| --- | --- |
+| [document-skill](skills/document-skill/) | Create, update, or review a human-readable README for an existing skill. |
+| [skill-design-guide](skills/skill-design-guide/) | Guide the design, review, and improvement of reusable agent skills. |
 
 ## Contributing
 
