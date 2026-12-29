@@ -46,19 +46,9 @@ You can also describe the task in natural language.
 
 > Find food truck opportunities in Berlin for Summer 2027 using the business profile in ./business-profile.md.
 
-## Security and privacy
-
-- Review skill instructions before installation and grant only the permissions needed for the task.
-- Data processing depends on the selected AI provider and configuration.
-- Verify generated information before operational use, particularly allergens and food-safety details.
-
 ## Skill development
 
 | Skill | Description |
 | --- | --- |
 | [document-skill](skills/document-skill/) | Create, update, or review a human-readable README for an existing skill. |
 | [skill-design-guide](skills/skill-design-guide/) | Guide the design, review, and improvement of reusable agent skills. |
-
-## Contributing
-
-Contributions should follow the established skill conventions. Use [skill-design-guide](skills/skill-design-guide/) when designing or reviewing a skill, and [document-skill](skills/document-skill/) when writing or updating skill documentation.

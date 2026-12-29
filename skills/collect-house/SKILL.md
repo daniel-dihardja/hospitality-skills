@@ -1,11 +1,11 @@
 ---
 name: collect-house
-description: Collect or update a restaurant house profile and store it in House/House.md. The profile records identity, location, contact details, opening hours, and other stated house facts. Use when the user asks to collect house information, create a house profile, refresh house facts, or correct an existing house page.
+description: Collect or update a restaurant house profile and store it in house/house.md. The profile records identity, location, contact details, opening hours, and other stated house facts. Use when the user asks to collect house information, create a house profile, refresh house facts, or correct an existing house page.
 ---
 
 # Collect house
 
-Collect, validate, present, and maintain one restaurant house profile in `House/House.md`.
+Collect, validate, write, and maintain one restaurant house profile in `house/house.md`.
 
 ## Execution order
 
@@ -19,12 +19,11 @@ Follow this sequence. Stop and wait for the user at the points named below.
 6. Collect information from permitted sources.
 7. If the restaurant or location name or the city is still missing, ask for that missing identification. Stop until the user answers.
 8. Resolve conflicts and identify missing facts. Stop if the user must choose.
-9. Prepare the complete proposed house page.
-10. Show the proposal and request approval, unless the existing page is already up to date. Stop until the user answers when approval is required.
-11. Write the approved content.
-12. Verify the written file and report the result.
+9. Prepare the complete house page.
+10. Write the house page, unless the existing page is already up to date.
+11. Verify the written file and report the result.
 
-Do not create a directory or write a file before approval.
+Write the prepared house page as soon as collection and conflict resolution are complete. Do not ask for confirmation before writing.
 
 ## 1. Resolve the working directory
 
@@ -33,8 +32,9 @@ The current working directory is the allowed root.
 - If the user named no path, the start folder is the current working directory.
 - If the user named a path, interpret it relative to the current working directory. Treat `/inventory` as `./inventory`.
 - Reject a path that uses `..` to leave the current working directory, an absolute path outside it, or a symbolic link that resolves outside it. Stop and say the path is outside the allowed directory.
-- The target file is `<start-folder>/House/House.md`.
-- If the start folder is already named `House`, the target file is `<start-folder>/House.md`. Do not create `House/House/House.md`.
+- The target file is `<start-folder>/house/house.md`.
+- If the start folder is already named `house`, the target file is `<start-folder>/house.md`. Do not create `house/house/house.md`.
+- Folders created by this skill must start with a lowercase letter. Create the folder as `house`.
 
 ## 2. Check for an existing house page
 
@@ -42,7 +42,7 @@ Look for the target file before asking for input.
 
 If the target file exists and cannot be read, stop. Do not overwrite it.
 
-If the target requires a `House` directory and `House` exists as a file, stop and report that.
+If the target requires a `house` directory and `house` exists as a file, stop and report that.
 
 ## 3. Read existing information
 
@@ -50,7 +50,7 @@ If the target file exists, read the field values, `## Notes`, `## Missing`, and 
 
 Treat a fact as user-confirmed when `## Sources` records that field under `User-confirmed`.
 
-If the current input or collected identity names a different restaurant or location from the existing page, stop and ask whether to update that page or keep it. Treat the identity as different when the location name differs, or when both pages have a city or address and those values identify a different place. Do not propose a replacement until the user answers.
+If the current input or collected identity names a different restaurant or location from the existing page, stop and ask whether to update that page or keep it. Treat the identity as different when the location name differs, or when both pages have a city or address and those values identify a different place. Do not write a replacement until the user answers.
 
 ## 4. Evaluate the available input
 
@@ -80,7 +80,7 @@ Apply these rules in order:
 - If the existing page already has essential identification, continue and reuse that page.
 - If no usable identifying information exists, ask for the website URL, or for the restaurant name and city. Stop until the user answers.
 
-Do not stop for optional fields. Put optional missing information in the approval preview. The user may approve an incomplete profile.
+Do not stop for optional fields. Write an incomplete profile when optional fields remain blank. List those fields under `## Missing`.
 
 ## 6. Collect information from permitted sources
 
@@ -144,7 +144,7 @@ Use this order of authority:
 4. Information from the inspected website.
 5. Existing facts without a recorded source.
 
-Never replace a user-confirmed fact with website information. If the website disagrees with a user-confirmed fact, keep the user-confirmed fact and name the website value in the approval preview.
+Never replace a user-confirmed fact with website information. If the website disagrees with a user-confirmed fact, keep the user-confirmed fact and name the website value in the result report.
 
 When two sources of equal authority disagree, show both values and ask the user to choose. Stop until the user answers.
 
@@ -152,7 +152,7 @@ If the website no longer states a previously collected fact, keep the existing v
 
 Leave a field blank when no permitted source states it.
 
-## 8. Prepare the complete proposed house page
+## 8. Prepare the complete house page
 
 Use this structure.
 
@@ -241,49 +241,28 @@ Keep one line per source type. Do not add a database, JSON, or citation keys.
 
 On a later run, use `User-confirmed` to recognize facts that website information must not replace.
 
-Approval of the page does not turn a website-derived field into a user-confirmed field.
+Writing the page does not turn a website-derived field into a user-confirmed field.
 
-## 9. Show the proposal and request approval
+## 9. Write the house page
 
-If the merged page matches the existing target file, report that the house profile is already up to date. Do not rewrite the file only to change `Collected on`. Do not ask for approval when nothing will be written.
+If the merged page matches the existing target file, report that the house profile is already up to date. Do not rewrite the file only to change `Collected on`.
 
-Otherwise show:
+Otherwise:
 
-- the target file path
-- the complete proposed Markdown
-- changed facts when the target file already exists
-- unresolved conflicts
-- missing information
-
-Ask for explicit approval. Stop until the user answers.
-
-Accept a clear affirmative reply such as `yes`, `save it`, or `looks good, write it`.
-
-Do not treat silence as approval.
-
-If the user requests changes, revise the proposal and show it again. Approval applies only to the latest displayed proposal.
-
-If the user declines, make no filesystem changes. Stop.
-
-## 10. Write the approved content
-
-After approval, read the target file again if it existed at preview time.
-
-If the file is missing when it existed before, or its content changed since the preview, stop. Do not overwrite it. Tell the user the file changed and show a new proposal from the current file.
-
-Create `House` only after approval, and only when the target is `<start-folder>/House/House.md` and `House` does not yet exist.
-
-Write only the approved Markdown to the target path.
+- Read the target file again if it existed when first inspected.
+- If the file is missing when it existed before, or its content changed since it was first read, stop. Do not overwrite it. Tell the user the file changed.
+- Create `house` when the target is `<start-folder>/house/house.md` and `house` does not yet exist.
+- Write the prepared Markdown to the target path.
 
 If the directory cannot be created or the file cannot be written, stop and report the failure. Do not claim the file was saved.
 
-## 11. Verify the written file and report the result
+## 10. Verify the written file and report the result
 
-Read the target file after writing. Confirm that the saved text matches the approved proposal.
+Read the target file after writing. Confirm that the saved text matches the prepared house page.
 
 If verification fails, say the save failed.
 
-If verification succeeds, tell the user the path that was written, what changed, and which fields are still missing.
+If verification succeeds, tell the user the path that was written, what changed, which fields are still missing, and any website value that disagreed with a user-confirmed fact. Show the saved Markdown.
 
 ## Repeated runs
 
@@ -299,7 +278,7 @@ A later run updates the same target file.
 
 If no new input is provided and the existing page already has essential identification and no website URL, reuse that page and apply the up-to-date check in step 9.
 
-The same input and the same sources must produce the same proposal.
+The same input and the same sources must produce the same house page.
 
 ## Errors
 
@@ -316,7 +295,8 @@ The same input and the same sources must produce the same proposal.
 ## Rules
 
 - Stay inside the current working directory.
-- Write nothing before explicit approval of the latest proposal.
+- Create folders whose names start with a lowercase letter.
+- Write the prepared house page without asking for confirmation.
 - Do not invent a restaurant fact.
 - Do not search for events, contact anyone, submit a form, or change an external website.
 - Do not generate a complete menu, marketing copy, or unrelated files.

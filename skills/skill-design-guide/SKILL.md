@@ -482,6 +482,7 @@ Define relevant output properties:
 - Optional fields.
 - Field definitions.
 - Naming conventions.
+- Folder names the skill creates, which must start with a lowercase letter.
 - Representation of missing information.
 
 Provide an exact output template when consistent formatting is important.
@@ -507,6 +508,7 @@ Specify:
 - Which files may be modified.
 - How existing files are handled.
 - Whether directories may be created automatically.
+- Folder names, which must start with a lowercase letter.
 - What happens if a file cannot be read or written.
 
 Resolve and validate paths before accessing files.
@@ -530,6 +532,8 @@ Detect material changes to existing files before overwriting them when concurren
 Do not overwrite unrelated information.
 
 Do not create unnecessary files, backups, logs, or directories.
+
+Folders created by the skill must start with a lowercase letter.
 
 Verify successful file operations before reporting completion.
 
@@ -949,6 +953,7 @@ Before completing the work, verify:
 - [ ] Decision rules are unambiguous.
 - [ ] Missing information is handled explicitly.
 - [ ] The output is clearly defined.
+- [ ] Folders created by the skill start with a lowercase letter.
 - [ ] Data ownership is clear.
 - [ ] Approval requirements are appropriate.
 - [ ] Repeated execution is handled when relevant.
@@ -977,6 +982,7 @@ Apply each checklist item only when relevant to the skill.
 ## Global rules
 
 - Keep skills independent and focused.
+- Name every folder a skill creates so that the name starts with a lowercase letter.
 - Prefer simplicity over unnecessary complexity.
 - Define behavior explicitly where ambiguity matters.
 - Do not invent facts or requirements.
