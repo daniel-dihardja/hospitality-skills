@@ -224,7 +224,7 @@ Do not leave empty headings or unresolved placeholders.
 
 <Provide the simplest realistic request that demonstrates the skill.>
 
-> <Example user request>
+Use `/<skill-name>` to <example user input>.
 
 <Explain what the user should expect to happen.>
 
@@ -261,7 +261,7 @@ Do not leave empty headings or unresolved placeholders.
 
 ### <Scenario name>
 
-> <Example user request>
+`/<skill-name>` <Example user text>
 
 **Expected result**
 
@@ -269,7 +269,7 @@ Do not leave empty headings or unresolved placeholders.
 
 ### <Scenario name>
 
-> <Example user request>
+Use `/<skill-name>` to <example user input>.
 
 **Expected result**
 
@@ -317,7 +317,10 @@ Follow these standards:
 - Use numbered lists for sequential actions.
 - Use tables for structured comparisons.
 - Use code formatting for file names, paths, and commands.
-- Use blockquotes for example user requests.
+- Badge the slash and skill name in usage examples as inline code, such as `/collect-house`.
+- Write a direct request as `/<skill-name> <user text>`.
+- Write an instructional example as `Use /<skill-name> to <user input>`. Choose the form that fits the example.
+- Keep the user text outside the skill-name badge.
 - Explain technical terms when necessary.
 - Keep descriptions concise and practical.
 
@@ -354,7 +357,7 @@ A simple skill may need only one or two examples.
 Each example should contain:
 
 1. A descriptive scenario title.
-2. A realistic user request.
+2. A realistic invocation, using `/<skill-name> <user text>` or `Use /<skill-name> to <user input>` according to the example.
 3. The expected result.
 
 Use fictional, non-sensitive example data.
@@ -506,6 +509,7 @@ Before completing the documentation, verify:
 - The documented skill name is correct.
 - The purpose matches the implementation.
 - The quick-start example is supported.
+- Usage examples badge the slash and skill name and use `/<skill-name> <user text>` or `Use /<skill-name> to <user input>`.
 - Required inputs are accurately described.
 - Optional inputs are accurately described.
 - Output formats are correct.

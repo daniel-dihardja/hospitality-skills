@@ -56,4 +56,4 @@ cp -R /path/to/hospitality-skills/skills/collect-house .agents/skills/
 ln -s ../../.agents/skills/collect-house .claude/skills/collect-house
 ```
 
-Open the working folder in the agent and ask for the job in plain language.
+Open the working folder in the agent. Invoke a skill as `/collect-house` with your request, or ask for the job in plain language.

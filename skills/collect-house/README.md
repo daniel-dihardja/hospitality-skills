@@ -17,9 +17,9 @@ The result is one Markdown house page. Blank fields stay blank and are listed as
 
 ## Quick start
 
-From the hospitality working folder, ask the agent to collect the house profile and give it a website URL.
+From the hospitality working folder, use `/collect-house` to collect the house profile and give it a website URL.
 
-> Collect the house profile from https://harbor-and-rye.example.
+Use `/collect-house` to collect the house profile from https://harbor-and-rye.example.
 
 The skill looks for an existing `House/House.md`, reads the website, and shows a proposed house page. Nothing is written until you approve that proposal. After you approve it, the skill saves `House/House.md` and reports the path, what changed, and any fields that are still missing.
 
@@ -138,7 +138,7 @@ Existing `## Notes` text is kept. The skill does not invent notes, and it does n
 
 ### Basic request with a website
 
-> Collect the house profile from https://harbor-and-rye.example.
+`/collect-house` Collect the house profile from https://harbor-and-rye.example.
 
 **Expected result**
 
@@ -146,7 +146,7 @@ The skill inspects the website, prepares a complete house page, and shows the ta
 
 ### Request with a name and city
 
-> Create a house profile for Harbor and Rye in Lisbon. The phone number is +351 21 000 0000.
+Use `/collect-house` to create a house profile for Harbor and Rye in Lisbon. The phone number is +351 21 000 0000.
 
 **Expected result**
 
@@ -154,7 +154,7 @@ The skill treats the name, city, and phone number as available facts. With no we
 
 ### Incomplete information
 
-> Collect the house information for Harbor and Rye.
+`/collect-house` Collect the house information for Harbor and Rye.
 
 **Expected result**
 
@@ -162,7 +162,7 @@ Only a restaurant name is available, and neither a city nor a full street addres
 
 ### No identifying information
 
-> Collect the house profile.
+Use `/collect-house` to collect the house profile.
 
 **Expected result**
 
@@ -170,7 +170,7 @@ The skill asks for the website URL, or for the restaurant name and city, and wai
 
 ### Updating existing information
 
-> The opening hours changed. Harbor and Rye is now open Wednesday to Sunday, 17:30 to 22:30.
+`/collect-house` The opening hours changed. Harbor and Rye is now open Wednesday to Sunday, 17:30 to 22:30.
 
 **Expected result**
 
@@ -178,7 +178,7 @@ The skill reads the existing house page, treats your correction as the latest ex
 
 ### Multiple locations on one website
 
-> Collect the house profile from https://harbor-group.example for the Lisbon branch.
+`/collect-house` Collect the house profile from https://harbor-group.example for the Lisbon branch.
 
 **Expected result**
 
@@ -186,7 +186,7 @@ If the site lists more than one location, the skill uses the location you identi
 
 ### Website disagrees with a confirmed fact
 
-> Refresh the house profile.
+Use `/collect-house` to refresh the house profile.
 
 **Expected result**
 
@@ -194,7 +194,7 @@ The skill reuses the existing page and its website URL. A previously user-confir
 
 ### Different restaurant from the existing page
 
-> Collect the house profile for Cedar Room in Porto.
+`/collect-house` Collect the house profile for Cedar Room in Porto.
 
 **Expected result**
 
@@ -202,7 +202,7 @@ If `House/House.md` already describes a different restaurant or location, the sk
 
 ### Profile already up to date
 
-> Refresh the house profile.
+`/collect-house` Refresh the house profile.
 
 **Expected result**
 

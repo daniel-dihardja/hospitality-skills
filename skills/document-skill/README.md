@@ -18,9 +18,9 @@ This skill reads the target skill, then writes or checks a `README.md` in that s
 
 ## Quick start
 
-Ask for documentation of one skill by name.
+Use `/document-skill` to document one skill by name.
 
-> Document the prepare-report skill.
+`/document-skill` Document the prepare-report skill.
 
 The skill locates `prepare-report`, reads its `SKILL.md` and any resources needed to understand its behavior, then writes `README.md` in that skill's folder. You receive a short completion report with the skill name, documentation path, and whether the file was created, updated, or left unchanged.
 
@@ -90,7 +90,7 @@ The written file follows a fixed section order. Sections that do not apply to th
 
 ### Basic request
 
-> Document the prepare-report skill.
+`/document-skill` Document the prepare-report skill.
 
 **Expected result**
 
@@ -98,7 +98,7 @@ The skill reads `prepare-report` and creates `README.md` in that skill's folder 
 
 ### Request with a path
 
-> Update the documentation in skills/validate-document.
+Use `/document-skill` to update the documentation in skills/validate-document.
 
 **Expected result**
 
@@ -106,7 +106,7 @@ The skill reads `skills/validate-document/SKILL.md` and the existing `README.md`
 
 ### Incomplete information
 
-> Document this skill.
+`/document-skill` Document this skill.
 
 **Expected result**
 
@@ -114,7 +114,7 @@ If the current context clearly identifies one skill, that skill is used. If no t
 
 ### Review without changing files
 
-> Check whether the prepare-report README matches the skill.
+Use `/document-skill` to check whether the prepare-report README matches the skill.
 
 **Expected result**
 
@@ -122,7 +122,7 @@ The skill compares `README.md` with the implemented behavior and reports missing
 
 ### Pasted skill contents
 
-> Here is the full SKILL.md for a draft skill. Write documentation for it.
+`/document-skill` Here is the full SKILL.md for a draft skill. Write documentation for it.
 
 **Expected result**
 
@@ -130,7 +130,7 @@ Because only skill contents were supplied and no destination was named, the docu
 
 ### Several skills in one request
 
-> Document prepare-report and validate-document.
+Use `/document-skill` to document prepare-report and validate-document.
 
 **Expected result**
 
@@ -138,7 +138,7 @@ Each skill is documented independently. A failure on one skill does not stop the
 
 ### Ambiguous skill name
 
-> Document the report skill.
+`/document-skill` Document the report skill.
 
 **Expected result**
 
