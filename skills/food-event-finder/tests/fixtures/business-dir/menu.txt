@@ -1,0 +1,5 @@
+SYNTHETIC TEST DATA — not a real business.
+
+Menu: jollof rice, grilled chicken, plantains, vegan bowls.
+Customers per hour: 120
+Maximum participation fee: 800 EUR

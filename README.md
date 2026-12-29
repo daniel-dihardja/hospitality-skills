@@ -10,6 +10,7 @@ Each skill works independently, follows the open [Agent Skills](https://agentski
 | --- | --- |
 | [collect-house](skills/collect-house/) | Collect or update a restaurant house profile, including identity, contact details, and opening hours. |
 | [extract-product-information](skills/extract-product-information/) | Extract ingredients, allergens, nutrition, and other product facts from packaging photos. |
+| [food-event-finder](skills/food-event-finder/) | Find upcoming food-vendor and catering opportunities and save each event as its own Markdown file. |
 
 ## Quick start
 
@@ -42,6 +43,8 @@ You can also describe the task in natural language.
 > Update our Sunday opening hours to 12:00–22:00 and preserve all other restaurant information.
 
 > Extract product information from the packaging photos in the Products folder and flag unreadable information.
+
+> Find food truck opportunities in Berlin for Summer 2027 using the business profile in ./business-profile.md.
 
 ## Security and privacy
 

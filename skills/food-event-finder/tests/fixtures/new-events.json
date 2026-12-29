@@ -1,0 +1,27 @@
+[
+  {
+    "event_name": "Synthetic Summer Street Food Festival",
+    "city": "Berlin",
+    "country": "Germany",
+    "venue": "Tempelhofer Feld",
+    "start_date": "2027-06-12",
+    "end_date": "2027-06-13",
+    "organizer": "Synthetic Events GmbH",
+    "official_website": "https://example.test/street-food",
+    "source_urls": ["https://example.test/street-food"],
+    "application_status": "OPEN"
+  },
+  {
+    "event_name": "Synthetic Summer Street Food Festival 2027",
+    "city": "Berlin",
+    "country": "Germany",
+    "venue": "Tempelhofer Feld",
+    "start_date": "2027-06-12",
+    "end_date": "2027-06-13",
+    "organizer": "Synthetic Events GmbH",
+    "official_website": "https://example.test/street-food",
+    "source_urls": ["https://example.test/street-food/vendors"],
+    "contact_email": "vendors@example.test",
+    "application_status": "OPEN"
+  }
+]
