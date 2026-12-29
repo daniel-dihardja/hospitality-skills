@@ -30,7 +30,7 @@ description: What this skill does and when to use it.
 | Skill | Job |
 | --- | --- |
 | [collect-house](skills/collect-house/) | Collect foundational restaurant facts into `House/House.md`. |
-| [extract-product-information](skills/extract-product-information/) | Extract product facts from packaging images into Markdown files. |
+| [extract-product-information](skills/extract-product-information/) | Extract product facts from packaging images and write one Markdown document per product beside those images. |
 
 ## Get the skills
 
