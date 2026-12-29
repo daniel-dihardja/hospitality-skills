@@ -32,15 +32,15 @@ description: What this skill does and when to use it.
 | [collect-house](skills/collect-house/) | Collect foundational restaurant facts into `House/House.md`. |
 | [extract-product-information](skills/extract-product-information/) | Extract product facts from packaging images into Markdown files. |
 
-## Install into a working folder
+## Get the skills
 
-From the hospitality folder that holds the business files:
+Clone this catalog:
 
 ```bash
-npx skills add <owner>/hospitality-skills -a codex -a claude-code -a grok -a cursor
+git clone https://github.com/daniel-dihardja/hospitality-skills.git
 ```
 
-That installs into the folders each tool reads:
+Then copy or symlink a skill into the hospitality folder that holds the business files. Put it in the folders each tool reads:
 
 | Tool | Project folder |
 | --- | --- |
@@ -48,8 +48,6 @@ That installs into the folders each tool reads:
 | Claude Code | `.claude/skills/` |
 | Grok Build Agents Window | `.agents/skills/` |
 | Grok Build Terminal UI | `.grok/skills/` or `.agents/skills/` |
-
-You can also copy or symlink one skill:
 
 ```bash
 mkdir -p .agents/skills .claude/skills
